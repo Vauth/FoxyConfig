@@ -25,12 +25,12 @@ The FoxyVPN client automatically pulls configuration with built-in CDN redundanc
 | `https://api.accounts.firefox.com/v1/recovery_email/status` | `HTTP 401` | 🛡️ Passed | `HTTP/2` |
 | `https://accounts.firefox.com/` | `HTTP 200` | 🛡️ Passed | `HTTP/2` |
 
-### ❌ `guardian`
+### ✅ `guardian`
 
 | Target URL | HTTP Status | Fastly Status | Protocol |
 | :--- | :---: | :---: | :---: |
 | `https://vpn.mozilla.org/` | `HTTP 301` | 🛡️ Passed | `HTTP/2` |
-| `https://vpn.mozilla.org/api/v1/fpn/status` | ERR | ⚠️ Timeout | `UNKNOWN` |
+| `https://vpn.mozilla.org/api/v1/fpn/status` | `HTTP 400` | 🛡️ Passed | `HTTP/2` |
 
 ### ✅ `solver`
 
@@ -49,23 +49,6 @@ The FoxyVPN client automatically pulls configuration with built-in CDN redundanc
 | Target URL | HTTP Status | Fastly Status | Protocol |
 | :--- | :---: | :---: | :---: |
 | `https://product-details.mozilla.org/1.0/firefox_versions.json` | `HTTP 200` | 🛡️ Passed | `HTTP/2` |
-
-<details>
-<summary><b>🔍 Failure Details & Diagnostic Logs</b></summary>
-
-#### ❌ `guardian` -> `https://vpn.mozilla.org/api/v1/fpn/status`
-- **HTTP Status**: `None`
-- **Error**: _ssl.c:1001: The handshake operation timed out
-- **Headers Sent**:
-  ```json
-  {
-    "User-Agent": "MozillaVPN/2.24.0 (sys:android 16)",
-    "Accept": "application/json",
-    "Accept-Encoding": "identity",
-    "Cache-Control": "max-age=0"
-  }
-  ```
-</details>
 <!-- foxy-config-status-end -->
 
 <br>
